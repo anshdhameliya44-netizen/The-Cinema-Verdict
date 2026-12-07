@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cinema Verdict — By Ansh Dhameliya</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #151921;
+      --inner: #0f1218;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #262d3b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b1f2a 0%, var(--bg) 75%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: var(--card);
+      padding: 36px 28px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border);
+    }
+
+    .credit-badge {
+      display: inline-block;
+      background: rgba(225, 29, 72, 0.12);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin: 0 auto 24px;
+      max-width: 470px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: var(--inner);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .movie-box {
+      background-color: var(--inner);
+      border-radius: 12px;
+      padding: 28px 22px;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .movie-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #fb7185;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .movie-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .movie-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .movie-roast {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+      margin: 0;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      width: 100%;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .main-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    .main-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .main-btn:active {
+      transform: scale(0.97);
+    }
+
+    .trailer-link {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--inner);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease;
+    }
+
+    .trailer-link:hover {
+      border-color: var(--accent);
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .status-line {
+      color: #fb7185;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="credit-badge">Hobby Project by Ansh Dhameliya</div>
+
+    <h1>The Cinema Verdict</h1>
+    <p class="intro">
+      Built because your watchlist is a disaster, your taste needs serious intervention,
+      and you still spend forty minutes scrolling just to end up watching nothing.
+    </p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All 100 Films</button>
+      <button class="filter-btn" onclick="setFilter('classic', this)">Pre-2000 Classics</button>
+      <button class="filter-btn" onclick="setFilter('modern', this)">2000 and Newer</button>
+    </div>
+
+    <div class="movie-box">
+      <div class="movie-tag" id="movieTag">Awaiting Input</div>
+      <div class="movie-title" id="movieTitle">Press the button below</div>
+      <div class="movie-meta" id="movieMeta">100 films loaded with zero repeats per deck</div>
+      <p class="movie-roast" id="movieRoast">
+        Go ahead and click. Since making your own decisions is clearly not working out for you.
+      </p>
+    </div>
+
+    <div class="actions">
+      <button class="main-btn" onclick="pickNextMovie()">Recommend a Movie</button>
+      <a id="trailerLink" class="trailer-link" href="#" target="_blank" rel="noopener noreferrer">
+        Watch Trailer
+      </a>
+    </div>
+
+    <div class="footer">
+      <span class="status-line" id="deckStatus"></span><br />
+      Credits: Created and curated by <strong>Ansh Dhameliya</strong>
+    </div>
+  </div>
+
+  <script>
+    const movies = [
+      { title: "Harakiri", year: 1962, director: "Masaki Kobayashi", genre: "Historical Drama", roast: "Your attention span was raised on 15-second clips, so surviving a slow-burn 1962 masterpiece might actually humble you." },
+      { title: "Come and See", year: 1985, director: "Elem Klimov", genre: "War / Drama", roast: "You asked for great cinema, not comfort. Consider this a permanent cure for complaining about how hard your week was." },
+      { title: "12 Angry Men", year: 1957, director: "Sidney Lumet", genre: "Courtroom Drama", roast: "Twelve men arguing in one room for 96 minutes, which is still more productive than any group chat you are part of." },
+      { title: "Seven Samurai", year: 1954, director: "Akira Kurosawa", genre: "Action / Drama", roast: "Three and a half hours long, black and white, and better than your entire top five combined. Sit down and pay attention." },
+      { title: "The Godfather: Part II", year: 1974, director: "Francis Ford Coppola", genre: "Crime / Drama", roast: "Almost three and a half hours of cinema perfection, assuming you can survive without an explosion every four minutes." },
+      { title: "Parasite", year: 2019, director: "Bong Joon-ho", genre: "Thriller / Drama", roast: "You will watch this, nod like a film professor, and still miss half the point because you checked your phone every ten minutes." },
+      { title: "The Godfather", year: 1972, director: "Francis Ford Coppola", genre: "Crime / Drama", roast: "You have probably quoted this movie at least five times in your life without ever watching it from start to finish." },
+      { title: "High and Low", year: 1963, director: "Akira Kurosawa", genre: "Crime / Mystery", roast: "A 1963 thriller with better pacing and tension than modern blockbusters written during a lunch break." },
+      { title: "The Shawshank Redemption", year: 1994, director: "Frank Darabont", genre: "Drama", roast: "Safe, universally liked, and impossible to get wrong—basically the security blanket for people who claim they know cinema." },
+      { title: "Yi Yi", year: 2000, director: "Edward Yang", genre: "Family Drama", roast: "Three hours of quiet, brilliant everyday life that will expose how little patience you have for real human storytelling." },
+
+      { title: "Schindler's List", year: 1993, director: "Steven Spielberg", genre: "Historical Drama", roast: "Zero cheap thrills and zero distractions. Put your phone face-down for once and actually watch something that matters." },
+      { title: "Ikiru", year: 1952, director: "Akira Kurosawa", genre: "Drama", roast: "A movie about actually doing something meaningful with your time, which is ironic considering how you spent the last three hours." },
+      { title: "City of God", year: 2002, director: "Fernando Meirelles & Katia Lund", genre: "Crime / Drama", roast: "Proof that reading subtitles will not kill you, even if focusing for two straight hours sounds like your worst nightmare." },
+      { title: "Spirited Away", year: 2001, director: "Hayao Miyazaki", genre: "Animation / Fantasy", roast: "More creativity in a single frame than whatever mindless sequel you were about to put on as background noise." },
+      { title: "The Good, the Bad and the Ugly", year: 1966, director: "Sergio Leone", genre: "Western", roast: "Three men staring at each other in the desert for ten minutes has more tension than your entire favorite franchise." },
+      { title: "The Dark Knight", year: 2008, director: "Christopher Nolan", genre: "Action / Crime", roast: "Half of your personality used to be pretending to understand the villain here, so you might as well finally rewatch it properly." },
+      { title: "The Human Condition I: No Greater Love", year: 1959, director: "Masaki Kobayashi", genre: "War / Drama", roast: "If you complain about a movie being over two hours long, this three-hour 1959 epic is here to break your bad habits." },
+      { title: "Le Trou", year: 1960, director: "Jacques Becker", genre: "Crime / Thriller", roast: "Men digging through a prison floor in silence is somehow more gripping than anything you watched last month." },
+      { title: "Goodfellas", year: 1990, director: "Martin Scorsese", genre: "Crime / Biography", roast: "People who idolize the characters in this movie completely ignored the final thirty minutes, which feels very on-brand for you." },
+      { title: "Incendies", year: 2010, director: "Denis Villeneuve", genre: "Mystery / Drama", roast: "Do not look up spoilers before watching this, because your brain definitely cannot handle solving it on its own." },
+
+      { title: "The Lord of the Rings: The Return of the King", year: 2003, director: "Peter Jackson", genre: "Fantasy / Adventure", roast: "It has seven different endings and every single one of them is still better than the shows you binge-watch." },
+      { title: "The End of Evangelion", year: 1997, director: "Hideaki Anno & Kazuya Tsurumaki", genre: "Sci-Fi / Animation", roast: "You wanted a quick movie night and instead got an existential crisis dressed up as animation." },
+      { title: "Whiplash", year: 2014, director: "Damien Chazelle", genre: "Drama / Music", roast: "Two hours of watching someone get screamed at for practicing harder than you have ever worked at anything in your life." },
+      { title: "Cinema Paradiso", year: 1988, director: "Giuseppe Tornatore", genre: "Drama", roast: "A love letter to real cinema, which makes your habit of watching movies on a cracked phone screen look even worse." },
+      { title: "Ran", year: 1985, director: "Akira Kurosawa", genre: "War / Drama", roast: "Shakespeare adapted into samurai warfare with visual scale that makes modern CGI look lazy and cheap." },
+      { title: "Spider-Man: Across the Spider-Verse", year: 2023, director: "Joaquim Dos Santos, Kemp Powers & Justin K. Thompson", genre: "Animation / Action", roast: "Every frame looks like museum art, yet half the audience still only remembers the ending cliffhanger." },
+      { title: "Stalker", year: 1979, director: "Andrei Tarkovsky", genre: "Sci-Fi / Drama", roast: "Three guys walking slowly through mud and philosophy—if you fall asleep, that says more about you than the film." },
+      { title: "La Haine", year: 1995, director: "Mathieu Kassovitz", genre: "Crime / Drama", roast: "Raw, furious, and 98 minutes long, so you really have no excuse to skip it unless you only watch algorithm slop." },
+      { title: "Sunset Boulevard", year: 1950, director: "Billy Wilder", genre: "Film Noir / Drama", roast: "A 1950 roast of Hollywood delusions that is still sharper than every celebrity podcast you listen to." },
+      { title: "Grave of the Fireflies", year: 1988, director: "Isao Takahata", genre: "Animation / War", roast: "If you think animation is only for kids, this movie will emotionally wreck you in under ninety minutes." },
+
+      { title: "A Brighter Summer Day", year: 1991, director: "Edward Yang", genre: "Crime / Drama", roast: "Four hours of dense, brilliant Taiwanese cinema. Consider it the ultimate test of whether you actually like movies or just clips." },
+      { title: "Oldboy", year: 2003, director: "Park Chan-wook", genre: "Thriller / Mystery", roast: "Watch the original Korean version, not the remake, unless you enjoy actively ruining good things for yourself." },
+      { title: "Pulp Fiction", year: 1994, director: "Quentin Tarantino", genre: "Crime / Drama", roast: "Yes, it is iconic. No, putting a poster of it on your wall does not automatically count as having a personality." },
+      { title: "Paris, Texas", year: 1984, director: "Wim Wenders", genre: "Drama", roast: "A man walking through the desert in silence says more than most people manage in an hour of small talk." },
+      { title: "Interstellar", year: 2014, director: "Christopher Nolan", genre: "Sci-Fi / Drama", roast: "You are going to pretend you understood the physics just so nobody notices you tearing up at the ending." },
+      { title: "Persona", year: 1966, director: "Ingmar Bergman", genre: "Psychological Drama", roast: "Eighty-five minutes long and you will still spend three days pretending you understood every single shot." },
+      { title: "Autumn Sonata", year: 1978, director: "Ingmar Bergman", genre: "Drama", roast: "Basically a brutally honest family therapy session in Swedish, minus the polite excuses people use in real life." },
+      { title: "Mirror", year: 1975, director: "Andrei Tarkovsky", genre: "Drama", roast: "No linear plot to hold your hand through this one. Just poetry, memory, and your confusion." },
+      { title: "Portrait of a Lady on Fire", year: 2019, director: "Celine Sciamma", genre: "Romance / Drama", roast: "Zero background score for almost the entire runtime, proving good filmmaking does not need loud noises to keep you awake." },
+      { title: "Paths of Glory", year: 1957, director: "Stanley Kubrick", genre: "War / Drama", roast: "Eighty-eight minutes of pure anti-war fury that puts modern bloated three-hour movies to shame." },
+
+      { title: "Woman in the Dunes", year: 1964, director: "Hiroshi Teshigahara", genre: "Psychological Drama", roast: "Two people shoveling sand in a pit is somehow more hypnotic than anything in your streaming queue." },
+      { title: "Princess Mononoke", year: 1997, director: "Hayao Miyazaki", genre: "Animation / Fantasy", roast: "Complex morality, stunning hand-drawn art, and zero watered-down hero speeches." },
+      { title: "In the Mood for Love", year: 2000, director: "Wong Kar-wai", genre: "Romance / Drama", roast: "Nothing happens in the way modern movies train you to expect, yet every glance carries more weight than a full action sequence." },
+      { title: "Fight Club", year: 1999, director: "David Fincher", genre: "Drama / Thriller", roast: "If you finish this movie thinking the main guy gave solid life advice, you desperately need to watch it a second time." },
+      { title: "Apocalypse Now", year: 1979, director: "Francis Ford Coppola", genre: "War / Drama", roast: "Absolute madness captured on camera, back when directors lost their minds instead of filming in front of green screens." },
+      { title: "2001: A Space Odyssey", year: 1968, director: "Stanley Kubrick", genre: "Sci-Fi / Mystery", roast: "Half an hour without a single word of dialogue. Good luck surviving the opening if you cannot sit still for two minutes." },
+      { title: "Everything Everywhere All at Once", year: 2022, director: "Daniel Kwan & Daniel Scheinert", genre: "Sci-Fi / Action", roast: "Multiverse chaos that actually cares about its characters, unlike the assembly-line superhero movies you settled for." },
+      { title: "Memories of Murder", year: 2003, director: "Bong Joon-ho", genre: "Crime / Mystery", roast: "Do not expect a neat Hollywood ending to spoon-feed you answers. This one requires your brain to stay awake." },
+      { title: "Andrei Rublev", year: 1966, director: "Andrei Tarkovsky", genre: "Historical Drama", roast: "Over three hours of medieval Russia in black and white—consider it a detox from mindless modern entertainment." },
+      { title: "The Silence of the Lambs", year: 1991, director: "Jonathan Demme", genre: "Thriller / Crime", roast: "Proof that two great actors talking across glass is scarier than a hundred cheap jump scares." },
+
+      { title: "Lawrence of Arabia", year: 1962, director: "David Lean", genre: "Historical Epic", roast: "Shot on massive desert locations with real people, so watching it on a laptop speaker should honestly be illegal." },
+      { title: "Rear Window", year: 1954, director: "Alfred Hitchcock", genre: "Mystery / Thriller", roast: "A guy stuck in a chair spying on his neighbors is literally what you do on social media, except here it is actually interesting." },
+      { title: "The Lord of the Rings: The Fellowship of the Ring", year: 2001, director: "Peter Jackson", genre: "Fantasy / Adventure", roast: "Nearly twenty-five years old and still makes every modern fantasy series look like a high-budget costume party." },
+      { title: "The Lord of the Rings: The Two Towers", year: 2002, director: "Peter Jackson", genre: "Fantasy / Adventure", roast: "A middle chapter with a siege battle so good it ruined almost every medieval battle scene made after it." },
+      { title: "Sherlock Jr.", year: 1924, director: "Buster Keaton", genre: "Silent / Action", roast: "Forty-five minutes long from 1924, featuring real stunts performed without safety nets while modern stars struggle with stairs." },
+      { title: "City Lights", year: 1931, director: "Charlie Chaplin", genre: "Silent / Drama", roast: "Zero spoken dialogue and still hits harder in its final two minutes than any melodrama you cried over." },
+      { title: "Modern Times", year: 1936, director: "Charlie Chaplin", genre: "Silent / Drama", roast: "Made in 1936 about machines grinding humans down, and somehow still describes your current work week accurately." },
+      { title: "Tokyo Story", year: 1953, director: "Yasujiro Ozu", genre: "Family Drama", roast: "A quiet movie about grown kids ignoring their parents. Watch it before calling home turns into a chore for you too." },
+      { title: "Late Spring", year: 1949, director: "Yasujiro Ozu", genre: "Family Drama", roast: "Zero melodrama, zero yelling, just pure quiet heartbreak that most modern directors do not have the skill to pull off." },
+      { title: "Once Upon a Time in the West", year: 1968, director: "Sergio Leone", genre: "Western", roast: "A fifteen-minute opening scene with almost no dialogue that will teach you what patience in filmmaking actually looks like." },
+
+      { title: "Inglourious Basterds", year: 2009, director: "Quentin Tarantino", genre: "War / Action", roast: "Twenty minutes of tense conversation in a basement tavern, proving dialogue beats nonstop gunfire every single time." },
+      { title: "There Will Be Blood", year: 2007, director: "Paul Thomas Anderson", genre: "Drama", roast: "Two hours and thirty-eight minutes of greed, oil, and shouting about milkshakes—better than any drama on television." },
+      { title: "No Country for Old Men", year: 2007, director: "Joel Coen & Ethan Coen", genre: "Crime / Thriller", roast: "No dramatic soundtrack to tell you how to feel, so you actually have to pay attention when things go wrong." },
+      { title: "Se7en", year: 1995, director: "David Fincher", genre: "Crime / Mystery", roast: "Everyone thinks they already know the ending, yet the sheer dread of the final drive still wrecks first-time viewers." },
+      { title: "Psycho", year: 1960, director: "Alfred Hitchcock", genre: "Horror / Mystery", roast: "Killed off its biggest star halfway through before shock twists became a lazy gimmick for hack writers." },
+      { title: "Vertigo", year: 1958, director: "Alfred Hitchcock", genre: "Mystery / Thriller", roast: "Obsession, paranoia, and gorgeous color work—basically everything your shallow modern mystery thrillers fail to copy." },
+      { title: "The Shining", year: 1980, director: "Stanley Kubrick", genre: "Horror / Psychological", roast: "Even if you have seen every meme of the hallway and the door, the actual movie still feels genuinely unhinged." },
+      { title: "A Clockwork Orange", year: 1971, director: "Stanley Kubrick", genre: "Sci-Fi / Crime", roast: "Uncomfortable, cold, and deliberately ugly underneath the style—definitely not for people who just want easy background noise." },
+      { title: "Barry Lyndon", year: 1975, director: "Stanley Kubrick", genre: "Historical Drama", roast: "Shot using real candlelight and looking like 18th-century oil paintings while modern movies struggle to light a bedroom properly." },
+      { title: "Dr. Strangelove", year: 1964, director: "Stanley Kubrick", genre: "Political Satire", roast: "A razor-sharp takedown of arrogant people in power, which feels painfully realistic even sixty years later." },
+
+      { title: "Citizen Kane", year: 1941, director: "Orson Welles", genre: "Mystery / Drama", roast: "Made by a 25-year-old who invented half the camera tricks modern directors still steal without giving credit." },
+      { title: "Casablanca", year: 1942, director: "Michael Curtiz", genre: "Romance / Drama", roast: "Every line sounds like a cliché only because eighty years of inferior movies kept copying this script." },
+      { title: "Taxi Driver", year: 1976, director: "Martin Scorsese", genre: "Crime / Drama", roast: "A lonely, unstable man driving at night—reminder that he is a warning sign, not someone you are supposed to look up to." },
+      { title: "Raging Bull", year: 1980, director: "Martin Scorsese", genre: "Sports / Drama", roast: "Not an inspirational boxing montage movie. It is about a guy ruining his own life in brutal black and white." },
+      { title: "The Thing", year: 1982, director: "John Carpenter", genre: "Sci-Fi / Horror", roast: "Practical effects from 1982 that still look ten times more terrifying than modern rubbery digital monsters." },
+      { title: "Alien", year: 1979, director: "Ridley Scott", genre: "Sci-Fi / Horror", roast: "Slow, claustrophobic, and smart—because horror works better when characters actually have survival instincts." },
+      { title: "Aliens", year: 1986, director: "James Cameron", genre: "Sci-Fi / Action", roast: "Took a haunted-house space movie and turned it into a relentless action masterpiece without ruining the original." },
+      { title: "Blade Runner", year: 1982, director: "Ridley Scott", genre: "Sci-Fi / Noir", roast: "Half of modern sci-fi still borrows its rain, neon, and existential dread because nobody improved on the blueprint." },
+      { title: "Blade Runner 2049", year: 2017, director: "Denis Villeneuve", genre: "Sci-Fi / Mystery", roast: "A sequel thirty-five years later that somehow deserved to exist, unlike almost every cash-grab reboot in theaters." },
+      { title: "Dune: Part Two", year: 2024, director: "Denis Villeneuve", genre: "Sci-Fi / Epic", roast: "Massive sound and scale built for a real screen, which means watching it on low volume on your phone is pure disrespect." },
+
+      { title: "Arrival", year: 2016, director: "Denis Villeneuve", genre: "Sci-Fi / Drama", roast: "Aliens show up and the plot is about language and grief instead of blowing up landmarks—try keeping up." },
+      { title: "Inception", year: 2010, director: "Christopher Nolan", genre: "Sci-Fi / Action", roast: "People spent ten years arguing about a spinning top while ignoring the actual point of the final scene." },
+      { title: "Oppenheimer", year: 2023, director: "Christopher Nolan", genre: "Biography / Drama", roast: "Three hours of scientists and politicians talking in rooms, yet somehow more intense than most summer blockbusters." },
+      { title: "Memento", year: 2000, director: "Christopher Nolan", genre: "Mystery / Thriller", roast: "Told backwards from end to start, so putting your phone down is mandatory unless you want to stay completely lost." },
+      { title: "The Prestige", year: 2006, director: "Christopher Nolan", genre: "Mystery / Drama", roast: "Two magicians ruining their lives out of pure ego, proving obsession is more entertaining than any cheap twist." },
+      { title: "Dune", year: 2021, director: "Denis Villeneuve", genre: "Sci-Fi / Adventure", roast: "Basically a three-billion-dollar-looking setup for Part Two, and still visually embarrasses ninety percent of modern blockbusters." },
+      { title: "Chinatown", year: 1974, director: "Roman Polanski", genre: "Mystery / Neo-Noir", roast: "One of the tightest detective scripts ever written, ending with a punch to the gut instead of a happy speech." },
+      { title: "Dog Day Afternoon", year: 1975, director: "Sidney Lumet", genre: "Crime / Drama", roast: "A chaotic bank robbery movie where nobody knows what they are doing, which feels weirdly close to your weekend plans." },
+      { title: "Network", year: 1976, director: "Sidney Lumet", genre: "Satire / Drama", roast: "Predicted modern outrage media in 1976 so accurately it stops feeling like fiction after twenty minutes." },
+      { title: "Mulholland Drive", year: 2001, director: "David Lynch", genre: "Mystery / Surreal", roast: "Do not expect tidy answers at the end. Watch it, feel confused for a week, and stop demanding everything be explained." },
+
+      { title: "Blue Velvet", year: 1986, director: "David Lynch", genre: "Mystery / Thriller", roast: "Starts like a postcard suburb and turns into a nightmare, exposing how fake polite appearances really are." },
+      { title: "Twin Peaks: Fire Walk with Me", year: 1992, director: "David Lynch", genre: "Horror / Mystery", roast: "Zero nostalgia bait and zero hand-holding. Watch the original two seasons first or you will have no idea what hit you." },
+      { title: "The Apartment", year: 1960, director: "Billy Wilder", genre: "Drama / Romance", roast: "A 1960 office drama sharper, darker, and more honest about corporate selfishness than anything released this decade." },
+      { title: "Double Indemnity", year: 1944, director: "Billy Wilder", genre: "Film Noir", roast: "Fast-talking crime perfection from 1944 where bad decisions catch up to smart-mouthed people immediately." },
+      { title: "M", year: 1931, director: "Fritz Lang", genre: "Crime / Thriller", roast: "Nearly a century old and still more unsettling than modern true-crime documentaries padded out to eight episodes." },
+      { title: "The Seventh Seal", year: 1957, director: "Ingmar Bergman", genre: "Fantasy / Drama", roast: "A knight playing chess with Death—if you have only seen parodies of it, it is about time you watched the real thing." },
+      { title: "Wild Strawberries", year: 1957, director: "Ingmar Bergman", genre: "Drama", roast: "An old man realizing he spent his whole life being cold to everyone around him. Take notes early." },
+      { title: "The 400 Blows", year: 1959, director: "Francois Truffaut", genre: "Coming-of-Age Drama", roast: "A rebellious teenager running away from terrible adults, captured with more honesty than modern teen dramas ever manage." },
+      { title: "Chungking Express", year: 1994, director: "Wong Kar-wai", genre: "Romance / Drama", roast: "Made in a few weeks on pure instinct and style, yet looks effortless compared to over-planned studio movies." },
+      { title: "Aftersun", year: 2022, director: "Charlotte Wells", genre: "Drama", roast: "Quiet home-video memories that seem ordinary until the final ten minutes leave you staring at the credits in silence." }
+    ];
+
+    const pools = {
+      all: [],
+      classic: [],
+      modern: []
+    };
+
+    let currentFilter = "all";
+    let lastTitle = "";
+
+    function getFilteredList(filter) {
+      if (filter === "classic") return movies.filter(m => m.year < 2000);
+      if (filter === "modern") return movies.filter(m => m.year >= 2000);
+      return movies;
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensurePool(filter) {
+      if (pools[filter].length === 0) {
+        pools[filter] = shuffle(getFilteredList(filter));
+      }
+      if (pools[filter].length > 1 && pools[filter][pools[filter].length - 1].title === lastTitle) {
+        const lastIdx = pools[filter].length - 1;
+        [pools[filter][0], pools[filter][lastIdx]] = [pools[filter][lastIdx], pools[filter][0]];
+      }
+    }
+
+    function updateStatusDisplay(filter, remaining, total) {
+      const statusEl = document.getElementById("deckStatus");
+      if (remaining === 0) {
+        statusEl.textContent = `All ${total} movies shown. Next click reshuffles a fresh deck.`;
+      } else {
+        statusEl.textContent = `Remaining in current deck: ${remaining} of ${total} (zero repeats)`;
+      }
+    }
+
+    function setFilter(filter, btnElement) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+
+      const total = getFilteredList(filter).length;
+      const remaining = pools[filter].length > 0 ? pools[filter].length : total;
+      updateStatusDisplay(filter, remaining, total);
+    }
+
+    function pickNextMovie() {
+      ensurePool(currentFilter);
+      const chosen = pools[currentFilter].pop();
+      lastTitle = chosen.title;
+
+      const total = getFilteredList(currentFilter).length;
+      const remaining = pools[currentFilter].length;
+
+      document.getElementById("movieTag").textContent = chosen.genre;
+      document.getElementById("movieTitle").textContent = chosen.title;
+      document.getElementById("movieMeta").textContent = `${chosen.year} | Directed by ${chosen.director}`;
+      document.getElementById("movieRoast").textContent = chosen.roast;
+
+      updateStatusDisplay(currentFilter, remaining, total);
+
+      const trailerBtn = document.getElementById("trailerLink");
+      const query = encodeURIComponent(`${chosen.title} ${chosen.year} official trailer`);
+      trailerBtn.href = `https://www.youtube.com/results?search_query=${query}`;
+      trailerBtn.style.display = "inline-flex";
+    }
+
+    // Initialize exact deck count on page load
+    document.getElementById("deckStatus").textContent =
+      `Ready: ${movies.length} unique movies in current deck (zero repeats)`;
+  </script>
+
+</body>
+</html>
